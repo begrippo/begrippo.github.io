@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Какая испанская партия вам ближе? · Тест к выборам 29N</title>
+<meta name="description" content="Карточная игра: 8 вопросов, позиции 9 испанских партий по их интервью за май–ноябрь 2026. В конце — ваша партия и сравнительная таблица в PDF.">
+<style>
+  :root{
+    --bg:#f6f1e7; --ink:#1d1b18; --muted:#6d665c; --card:#fffdf8; --line:#e2d9c8;
+    --accent:#c0392b; --accent2:#e3a72f; --ok:#2f6f4f;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 18px 60px}
+  header{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+  .flag{width:34px;height:22px;border-radius:3px;background:linear-gradient(#aa151b 0 25%,#f1bf00 25% 75%,#aa151b 75%);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+  header b{font-size:15px;letter-spacing:.02em}
+  header span{color:var(--muted);font-size:13px}
+  h1{font-size:clamp(28px,6vw,42px);line-height:1.05;margin:8px 0 12px;letter-spacing:-.02em}
+  p.lead{font-size:17px;line-height:1.5;color:#3b3731;margin:0 0 20px}
+  .btn{appearance:none;border:0;border-radius:999px;padding:14px 24px;font-size:16px;font-weight:650;
+    cursor:pointer;background:var(--ink);color:#fff;transition:transform .12s ease,opacity .2s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+  .btn:disabled{opacity:.35;cursor:default;transform:none}
+  .fine{font-size:12.5px;color:var(--muted);line-height:1.5}
+  .progress{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 18px}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .35s ease}
+  .meta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 20px 20px;
+    box-shadow:0 1px 0 rgba(0,0,0,.03),0 18px 40px -24px rgba(60,40,10,.35);
+    animation:in .35s ease}
+  @keyframes in{from{opacity:0;transform:translateY(14px) rotate(-.6deg)}to{opacity:1;transform:none}}
+  .card.out{animation:out .25s ease forwards}
+  @keyframes out{to{opacity:0;transform:translateX(-40px) rotate(-2deg)}}
+  .topic{display:inline-block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
+    color:var(--accent);margin-bottom:8px}
+  .card h2{font-size:22px;line-height:1.25;margin:0 0 16px}
+  .opts{display:grid;gap:10px}
+  .opt{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:13px 14px;
+    font-size:15.5px;line-height:1.4;cursor:pointer;color:var(--ink);transition:border-color .15s,background .15s,transform .1s}
+  .opt:hover{border-color:#bdb19b;transform:translateY(-1px)}
+  .opt.sel{border-color:var(--ink);background:#fbf5e8;box-shadow:inset 0 0 0 1px var(--ink)}
+  .nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+  .link{background:none;border:0;color:var(--muted);font-size:14px;cursor:pointer;padding:6px 0}
+  .result .emoji{font-size:54px;line-height:1}
+  .result h2{font-size:30px;margin:10px 0 4px}
+  .result .who{color:var(--muted);font-size:14px;margin-bottom:14px}
+  .result .roast{font-size:17px;line-height:1.55;background:#fff6dd;border-left:4px solid var(--accent2);
+    padding:12px 14px;border-radius:8px;margin:0 0 18px}
+  .bars{display:grid;gap:7px;margin:8px 0 20px}
+  .bar{display:grid;grid-template-columns:118px 1fr 44px;align-items:center;gap:8px;font-size:14px}
+  .bar .track{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+  .bar .fill{height:100%;border-radius:6px;transition:width .8s ease}
+  .bar .pct{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 16px}
+  a.btn{text-decoration:none;display:inline-block}
+  .disc{margin-top:22px;padding-top:14px;border-top:1px dashed var(--line)}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div class="flag" aria-hidden="true"></div><div><b>29N · España</b><br><span>игра по позициям партий</span></div></header>
+
+  <!-- START -->
+  <section id="start">
+    <h1>Какая испанская партия вам ближе?</h1>
+    <p class="lead">8 карточек: жильё, иммиграция, Каталония, налоги, армия, язык, Марокко и послевыборные союзы. На каждой выбирайте вариант, который вам ближе. В конце узнаете свою партию, получите необидный дружеский шарж и ссылку на подробное сравнение в PDF.</p>
+    <button class="btn" id="go">Начать →</button>
+    <p class="fine" style="margin-top:16px">Варианты ответов — пересказ того, что говорили лидеры PSOE, PP, Vox, Frente Amplio, Podemos, Junts, ERC, PNV и EH Bildu в интервью испанским и каталонским СМИ за май–ноябрь 2026. Названия партий в вопросах скрыты, чтобы выбирать по смыслу, а не по логотипу.</p>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="hidden">
+    <div class="meta"><span id="count">1 / 8</span><span id="topicTop"></span></div>
+    <div class="progress"><i id="prog"></i></div>
+    <div id="cardHost"></div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="result" class="hidden"></section>
+
+  <div class="disc fine">
+    Это игра, а не рекомендация, за кого голосовать. Совпадение считается по нескольким заявлениям из интервью и не отражает программы целиком.
+    Шаржи одинаково беззлобные для всех. Полное сравнение с источниками — в <a href="sravnenie-partiy-ispanii-29n.pdf" target="_blank" rel="noopener">PDF</a>.
+  </div>
+</div>
+
+<script>
+const PARTIES = {
+  psoe:{name:"PSOE", who:"Педро Санчес · социал-демократы", color:"#e1251b", emoji:"🌹",
+    roast:"Вы — «строить и регулировать» во плоти. Умеете с улыбкой признать «можно было сделать лучше» и тут же попросить ещё четыре года. Ваш естественный ареал — вечернее ток-шоу, где можно и пошутить, и ответить на всё сразу. Ваша мантра: «нам просто не хватило большинства»."},
+  pp:{name:"PP", who:"Альберто Нуньес Фейхоо · правоцентристы", color:"#1d84ce", emoji:"🧱",
+    roast:"Вы верите, что любую проблему решают бетономешалка, налоговый вычет и хорошо составленная таблица в Excel. План на первые 100 дней у вас уже готов, и на следующие 100 тоже. Миллион квартир? Да, только сначала отменим пару законов."},
+  vox:{name:"Vox", who:"Сантьяго Абаскаль · правые национал-популисты", color:"#5ac035", emoji:"🛡️",
+    roast:"Вы цените ясность: граница — это граница, налог — это наказание, а с соседями лучше не дружить, а требовать гарантий. Ваш внутренний голос звучит как утренний эфир на радио: громко, уверенно и без пауз на рекламу."},
+  fa:{name:"Frente Amplio", who:"Ада Колау · коалиция Sumar, IU, Más Madrid, Comuns", color:"#e5007d", emoji:"🏘️",
+    roast:"Вы мечтаете о квартире без инвестфонда за стенкой и о мире, где бюджет уходит на пенсии, а не на ракеты. Ваша суперсила — превращать собрание жильцов в предвыборный штаб, а предвыборный штаб — обратно в собрание жильцов."},
+  pod:{name:"Podemos", who:"Ирене Монтеро · радикальные левые", color:"#6b2e8f", emoji:"✊",
+    roast:"Одна семья — одно жильё, один туристический апартамент — одна ваша жалоба в мэрию. Компромисс вы считаете словом из чужого словаря. На семейных ужинах именно вы объясняете, почему виноват Airbnb."},
+  junts:{name:"Junts", who:"Мириам Ногерас · лидер Карлес Пучдемон", color:"#20c0b2", emoji:"🔑",
+    roast:"Вы виртуозно говорите «нет» и точно знаете: семь голосов способны перевесить сотню. Ваша мечта — собственный ключ от кассы и поезд Rodalies, который приходит вовремя. В ресторане вы просите не меню, а гарантии."},
+  erc:{name:"ERC", who:"Габриэль Руфиан · каталонские левые за независимость", color:"#f5b400", emoji:"🎙️",
+    roast:"Для вас иммиграция — «вызов, а не проблема», и вы готовы сказать это в любом подкасте. Вы пытались объединить всех левых, но жизнь оказалась сложнее. Вы одновременно за референдум и за порядок на границе, потому что противоречия — это для скучных людей."},
+  pnv:{name:"PNV", who:"Айтор Эстебан · баскские националисты", color:"#008f3c", emoji:"🍷",
+    roast:"Вы — третий путь, негромкий, как переговоры за баскским обедом. Никому не выписываете карт-бланш, зато из любых переговоров уходите с пактом, выполненным «на 75%», и чем-нибудь приятным для своей провинции."},
+  bildu:{name:"EH Bildu", who:"Оскар Матуте · баскские левые за суверенитет", color:"#a3c940", emoji:"⛰️",
+    roast:"Для вас жильё — право, а не роскошь, а правые не пройдут «ни действием, ни бездействием». Вы хорошо знаете, где ваш дом, и он точно не в Мадриде. Но в Мадрид вы ездите, когда надо, и всегда с повесткой."}
+};
+
+// each option: text + points per party
+const QUESTIONS = [
+  {topic:"Жильё", q:"Аренда съедает ползарплаты. Что делать?", opts:[
+    {t:"Отменить закон о жилье, построить миллион квартир и снизить налоги молодым, которые покупают первое жильё.", p:{pp:2,vox:1,junts:1}},
+    {t:"И строить, и регулировать: государство должно вмешиваться в рынок.", p:{psoe:2,bildu:1,pnv:1}},
+    {t:"Забрать у крупных инвестфондов десятки тысяч квартир и отдать их под доступную аренду.", p:{fa:2,pod:2,bildu:1,erc:1}},
+    {t:"Защищать и семьи под угрозой выселения, и мелких собственников, без войны арендаторов с владельцами.", p:{pnv:2,junts:2}},
+    {t:"Сначала испанцы: «национальный приоритет» в соцжилье и никакого контроля арендной платы.", p:{vox:2}}
+  ]},
+  {topic:"Иммиграция", q:"Ваш подход к миграции:", opts:[
+    {t:"Расширять легальные пути: экономике нужны работники, а связи с преступностью нет.", p:{psoe:2,fa:1,pod:1}},
+    {t:"Нужен порядок и контроль границ, но с равными правами и обязанностями для всех.", p:{erc:2,psoe:1}},
+    {t:"Регулируемая миграция под нужды рынка (строители нужны!), жёсткая граница, преступников высылать.", p:{pp:2}},
+    {t:"Ремиграция, депортации и армия на границе.", p:{vox:2}},
+    {t:"Пусть миграцией управляет мой регион, а не Мадрид.", p:{junts:2,pnv:1}},
+    {t:"Проблема не в мигрантах, а в туристических квартирах и спекулянтах.", p:{pod:2,fa:1,bildu:1}}
+  ]},
+  {topic:"Каталония и регионы", q:"Как должна быть устроена страна?", opts:[
+    {t:"Перевернуть страницу амнистии, отменить закон, а финансирование распределять по реальной стоимости услуг, одинаково для всех.", p:{pp:2,vox:1}},
+    {t:"Каталонской идентичности сейчас больше всего угрожает массовая иммиграция; при необходимости — статья 155.", p:{vox:2}},
+    {t:"Реформировать финансирование с учётом особенностей регионов, но в рамках Конституции.", p:{psoe:2}},
+    {t:"Регион сам собирает все свои налоги: ключ от кассы должен быть у нас.", p:{junts:2,pnv:2,erc:1}},
+    {t:"Право решать: референдум о самоопределении.", p:{erc:2,bildu:2,pod:1}}
+  ]},
+  {topic:"Налоги и экономика", q:"Что в первую очередь сделать с налогами?", opts:[
+    {t:"Временно обнулить НДС, пока инфляция выше средней по ЕС, и индексировать подоходный налог.", p:{pp:2}},
+    {t:"Резко снизить налоги работникам, МСП и самозанятым и не голосовать за бюджет без этого.", p:{vox:2}},
+    {t:"Налоги на банки и спекуляцию недвижимостью, а деньги — на пенсии.", p:{fa:2,pod:1,erc:1,psoe:1}},
+    {t:"Социальная справедливость вместе с поддержкой семейных фирм, кооперативов и МСП.", p:{pnv:2,bildu:1}},
+    {t:"Налоговый суверенитет моего региона, остальное потом.", p:{junts:2}}
+  ]},
+  {topic:"Оборона и мир", q:"Трамп и НАТО требуют 5% ВВП на оборону. Ваш ответ:", opts:[
+    {t:"Около 2% достаточно: социальные расходы важнее.", p:{psoe:2}},
+    {t:"Никакого роста военных расходов, никакого оружия Израилю.", p:{fa:2,pod:2,bildu:1,erc:1}},
+    {t:"США — исторический союзник: с правительством можно спорить, но не со страной.", p:{pp:2}},
+    {t:"Главная угроза у нашей границы, и армия должна стоять там.", p:{vox:2}},
+    {t:"Я пропущу этот вопрос: мне важнее мой регион.", p:{junts:1,pnv:1,erc:1,bildu:1}}
+  ]},
+  {topic:"Язык", q:"Языки в школе и в Европе:", opts:[
+    {t:"Выполнять решения судов о кастильском в школах; галисийская модель 50/50 — хороший пример.", p:{pp:2,vox:1}},
+    {t:"Каталанский должен стать официальным языком ЕС.", p:{junts:2,erc:1}},
+    {t:"Пусть каждый регион сам решает, как ему защищать свой язык.", p:{pnv:1,bildu:1,erc:1}},
+    {t:"Моя языковая политика — смотреть сериалы в оригинале с субтитрами.", p:{}}
+  ]},
+  {topic:"Марокко и Сеута", q:"Летом в Сеуту пытались попасть десятки тысяч человек. Что с Марокко?", opts:[
+    {t:"Сотрудничество с Марокко — единственный рабочий путь, хотя кризис можно было вести лучше.", p:{psoe:2}},
+    {t:"Никакой дружбы, требовать гарантий, на границе постоянно стоит армия.", p:{vox:2}},
+    {t:"Испания требует уважения и не уступает свою долю, в том числе в ЧМ-2030.", p:{pp:2}},
+    {t:"Пересмотреть курс и полностью поддержать сахарави.", p:{fa:2,pod:1}}
+  ]},
+  {topic:"После 29 ноября", q:"Какое правительство вы хотели бы видеть?", opts:[
+    {t:"Сильное правоцентристское: без санитарных кордонов, но и без «правого санчизма».", p:{pp:2}},
+    {t:"Правые вместе, с министрами от обеих партий.", p:{vox:2,pp:1}},
+    {t:"Прогрессивное большинство, шире нынешнего.", p:{psoe:2,fa:1}},
+    {t:"Левое правительство под плотным контролем суверенистов.", p:{erc:2,bildu:2,fa:1}},
+    {t:"Ни ультраправых, ни ультралевых: торговаться за свой регион.", p:{junts:2,pnv:2}},
+    {t:"Только без пакта с PSOE.", p:{pod:2}}
+  ]}
+];
+
+// max achievable per party (best option per question)
+const MAX = {};
+Object.keys(PARTIES).forEach(k=>{
+  MAX[k]=QUESTIONS.reduce((s,q)=>s+Math.max(0,...q.opts.map(o=>o.p[k]||0)),0);
+});
+
+let i=0; const answers=new Array(QUESTIONS.length).fill(null);
+const $=id=>document.getElementById(id);
+
+$("go").onclick=()=>{ $("start").classList.add("hidden"); $("quiz").classList.remove("hidden"); render(); };
+
+function render(){
+  const q=QUESTIONS[i];
+  $("count").textContent=(i+1)+" / "+QUESTIONS.length;
+  $("topicTop").textContent=q.topic;
+  $("prog").style.width=(i/QUESTIONS.length*100)+"%";
+  const host=$("cardHost");
+  host.innerHTML="";
+  const card=document.createElement("div"); card.className="card";
+  card.innerHTML=`<div class="topic">${q.topic}</div><h2>${q.q}</h2><div class="opts"></div>
+    <div class="nav"><button class="link" id="back">${i>0?"← назад":""}</button><button class="btn" id="next" disabled>${i===QUESTIONS.length-1?"Узнать результат":"Дальше →"}</button></div>`;
+  const opts=card.querySelector(".opts");
+  // shuffle display order so the layout doesn't hint at parties
+  const order=q.opts.map((_,k)=>k).sort(()=>Math.random()-.5);
+  order.forEach(k=>{
+    const b=document.createElement("button"); b.className="opt"+(answers[i]===k?" sel":""); b.textContent=q.opts[k].t;
+    b.onclick=()=>{ answers[i]=k; opts.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel")); b.classList.add("sel");
+      card.querySelector("#next").disabled=false; setTimeout(next,260); };
+    opts.appendChild(b);
+  });
+  host.appendChild(card);
+  card.querySelector("#next").disabled=answers[i]===null;
+  card.querySelector("#next").onclick=next;
+  card.querySelector("#back").onclick=()=>{ if(i>0){i--;render();} };
+}
+let busy=false;
+function next(){
+  if(busy||answers[i]===null) return; busy=true;
+  const c=document.querySelector(".card"); c.classList.add("out");
+  setTimeout(()=>{ busy=false; if(i<QUESTIONS.length-1){ i++; render(); } else showResult(); },230);
+}
+
+function showResult(){
+  $("prog").style.width="100%";
+  const score={}; Object.keys(PARTIES).forEach(k=>score[k]=0);
+  answers.forEach((a,qi)=>{ const p=QUESTIONS[qi].opts[a].p; for(const k in p) score[k]+=p[k]; });
+  const pct={}; for(const k in score) pct[k]=MAX[k]?Math.round(score[k]/MAX[k]*100):0;
+  const ranked=Object.keys(pct).sort((a,b)=>pct[b]-pct[a]||score[b]-score[a]);
+  const top=ranked[0], P=PARTIES[top];
+  const second=PARTIES[ranked[1]];
+  $("quiz").classList.add("hidden");
+  const r=$("result"); r.classList.remove("hidden");
+  r.innerHTML=`<div class="card result">
+    <div class="emoji">${P.emoji}</div>
+    <div class="topic" style="margin-top:10px">Вам ближе всего</div>
+    <h2>${P.name} · ${pct[top]}%</h2>
+    <div class="who">${P.who}</div>
+    <p class="roast">${P.roast}</p>
+    <div class="fine" style="margin-bottom:6px">Второе место: <b>${second.name}</b> (${pct[ranked[1]]}%). Совпадение со всеми партиями:</div>
+    <div class="bars">${ranked.map(k=>`<div class="bar"><span>${PARTIES[k].name}</span><div class="track"><div class="fill" style="width:0;background:${PARTIES[k].color}" data-w="${pct[k]}"></div></div><span class="pct">${pct[k]}%</span></div>`).join("")}</div>
+    <div class="cta">
+      <a class="btn" href="sravnenie-partiy-ispanii-29n.pdf" target="_blank" rel="noopener">📄 Сравнение партий (PDF)</a>
+      <a class="btn ghost" href="sravnenie-partiy-ispanii-29n.pdf" download>Скачать PDF</a>
+      <button class="btn ghost" id="again">Пройти заново</button>
+      <button class="btn ghost" id="share">Поделиться</button>
+    </div>
+  </div>`;
+  requestAnimationFrame(()=>r.querySelectorAll(".fill").forEach(f=>f.style.width=f.dataset.w+"%"));
+  $("again").onclick=()=>{ i=0; answers.fill(null); r.classList.add("hidden"); $("quiz").classList.remove("hidden"); render(); };
+  $("share").onclick=async()=>{
+    const text=`Мне ближе всего ${P.name} (${pct[top]}%) ${P.emoji} А тебе? Тест к выборам в Испании 29N:`;
+    try{ if(navigator.share){ await navigator.share({title:document.title,text,url:location.href}); }
+      else { await navigator.clipboard.writeText(text+" "+location.href); $("share").textContent="Ссылка скопирована ✓"; } }catch(e){}
+  };
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+</script>
+</body>
+</html>
